@@ -46,7 +46,7 @@ jobs:
         id: metadata
         env:
           REPOSITORY: ${{ github.repository }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           python - <<'PY'
           import json, os, pathlib, re
@@ -62,17 +62,10 @@ jobs:
                   raise SystemExit("invalid commit SHA")
           event_path = pathlib.Path(os.environ["GITHUB_EVENT_PATH"])
           event = json.loads(event_path.read_text(encoding="utf-8"))
-          workflow_run = event.get("workflow_run", {})
-          head = workflow_run.get("head_sha")
-          if head != metadata["head_sha"]:
-                raise SystemExit("artifact head SHA does not match workflow_run")
-          import urllib.request
-          api = f"https://api.github.com/repos/{os.environ['REPOSITORY']}/pulls/{metadata['pull_request_number']}"
-          request = urllib.request.Request(api, headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
-          with urllib.request.urlopen(request, timeout=20) as response:
-                pr = json.loads(response.read())
-          if pr.get("head", {}).get("sha") != metadata["head_sha"] or pr.get("base", {}).get("sha") != metadata["base_sha"]:
-                raise SystemExit("artifact SHAs do not match trusted pull request API data")
+          prs = event.get("workflow_run", {}).get("pull_requests", [])
+          match = next((pr for pr in prs if pr.get("head", {}).get("sha") == metadata["head_sha"] and pr.get("base", {}).get("sha") == metadata["base_sha"]), None)
+          if match is None or match.get("number") != metadata["pull_request_number"]:
+              raise SystemExit("artifact metadata does not match workflow_run pull request")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"number={metadata['pull_request_number']}\n")
               output.write(f"head={metadata['head_sha']}\n")

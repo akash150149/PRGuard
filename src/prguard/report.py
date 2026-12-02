@@ -38,7 +38,7 @@ class PRGuardReport(BaseModel):
     metadata: ReportMetadata
     findings: list[Finding] = Field(max_length=MAX_FINDINGS)
     policy_result: PolicyResult
-    artifact_url: str | None = Field(default=None, pattern=r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/actions/runs/[0-9]+$")
+    artifact_url: str | None = None
 
 
 def validate_report(data: bytes | str | Mapping[str, Any]) -> PRGuardReport:

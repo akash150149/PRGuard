@@ -1,0 +1,18 @@
+# This workflow is a small, safe first CI example.
+name: Hello World # `name` is the label shown on GitHub's Actions page.
+
+on: # `on` lists the events that trigger this workflow.
+  push: # Run when commits are pushed to any branch.
+  pull_request: # Also run when a pull request is opened or updated.
+
+permissions: # Limit the token available to this workflow.
+  contents: read # Allow reading repository files; do not allow writing them.
+
+jobs: # `jobs` contains independent units of work for GitHub to schedule.
+  hello: # This job's identifier is used internally by the workflow.
+    runs-on: ubuntu-latest # GitHub-hosted runner: a temporary Ubuntu machine.
+    steps: # Steps in a job run in order on that runner.
+      - name: Say hello # Friendly label displayed in the run log.
+        run: echo "Hello from GitHub Actions!" # `run` executes this shell command.
+      - name: Show commit # A second step demonstrates built-in event metadata.
+        run: echo "Checked commit $GITHUB_SHA" # GITHUB_SHA identifies the commit being checked.

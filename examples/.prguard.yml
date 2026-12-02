@@ -1,0 +1,25 @@
+# Example PRGuard policy. Copy to the root of a repository as .prguard.yml.
+fail_on:
+  - high
+  - critical
+warn_on:
+  - medium
+scanners:
+  sast: true
+  fuzz: true
+fuzz_duration: 90
+fuzz_targets:
+  - node-app/fuzz/fuzz.js
+  - python-app/fuzz/fuzz_parser.py
+include_paths: []
+exclude_paths:
+  - "**/tests/**"
+max_findings_in_comment: 20
+ai:
+  enabled: false
+# Every ignore needs exactly one selector, a non-empty reason, and an expiry date.
+ignore:
+  - rule_id: python.lang.security.audit.unused-import
+    path: "src/legacy/**"
+    reason: "Temporary exception while the legacy module is scheduled for removal."
+    expires: 2027-06-30
