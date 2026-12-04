@@ -48,3 +48,6 @@
 ## Phase 0 notes
 
 The `hello-world.yml` workflow demonstrates the basic structure: triggers (`push` and `pull_request`), a restricted top-level permission, a job, and two shell-command steps. It does not check out or modify source code, use secrets, or deploy anything.
+
+## Phase 3 manual verification
+This line is a harmless change for checking the Semgrep pull-request workflow.
