@@ -1,7 +1,4 @@
 # PRGuard
-<<<<<<< HEAD
-Security pipeline that detects new vulnerabilities in pull requests with Semgrep, fuzzing, and configurable security policies.
-=======
 
 > An open-source GitHub Actions security pipeline in development. PRGuard aims to identify vulnerabilities introduced by pull requests using Semgrep, fuzzing, fingerprint-based diffing, and configurable security policies.
 
@@ -53,7 +50,7 @@ ruff check src tests\test_phase4.py tests\test_phase5.py tests\test_phase6.py
 mypy src\prguard
 ```
 
-Current expected local results: 16 tests pass, Ruff passes, and mypy passes. Python 3.13 is used in the verified environment. See [requirements-dev.txt](requirements-dev.txt) for pinned development dependencies.
+Verified locally on 2026-12-06 with Python 3.13: 16 tests passed; Ruff reported all checks passed; mypy reported no issues in 10 source files. This does not verify GitHub Actions behavior. See [requirements-dev.txt](requirements-dev.txt) for pinned development dependencies.
 
 ## Demo repository
 
@@ -66,4 +63,3 @@ Phases 0–6 establish the beginner workflow, architecture, demo, raw Semgrep sc
 ## Contributing and license
 
 Contribution guidelines, license, Marketplace packaging, and release procedures are planned for later phases. Until then, this repository is an educational work in progress.
->>>>>>> 8dee06e (Add project README and ignore generated files)

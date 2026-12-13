@@ -1,6 +1,6 @@
-# PRGuard project status through Phase 4
+# PRGuard project status through Phase 6
 
-> This document describes the local work completed so far. It is a progress snapshot, not a claim that PRGuard is complete or Marketplace-ready. GitHub workflows have not been run against a published repository, and no files have been pushed.
+> This is a snapshot of files and local validation. Phase 4–6 Python components and tests exist, but GitHub Actions behavior has not been validated in a hosted repository. PRGuard is not production-ready or Marketplace-ready.
 
 ## Project goal
 
@@ -22,7 +22,7 @@ PRGuard is planned as an open-source GitHub Actions security pipeline that scans
 - `src/prguard/`, `tests/`, `docs/`, and `examples/` directories.
 - Additional vocabulary was added to `LEARNING.md`.
 
-**Status:** architecture and scaffold exist. No report workflow or composite Action has been implemented.
+**Status:** architecture and scaffold exist. A report workflow was added in Phase 6; no composite Action or reusable workflow has been implemented.
 
 ### Phase 2 — Separate demo application
 
@@ -60,7 +60,7 @@ Located at `E:\prguard-demo`, outside the PRGuard engine project:
 - `tests/test_phase5.py`: focused tests for diff statuses/dedup, invalid/missing ignore data, active/expired ignores, paths, severity gates, and malformed policy.
 - `requirements-dev.txt`: includes pinned PyYAML and PyYAML typing stubs.
 
-**Status:** validated locally with Python 3.13: twelve Phase 4+5 tests passed, Ruff passed, and mypy passed.
+**Status:** the Phase 5 manual checks were run successfully by the project owner. The automated Phase 4–5 test count is recorded in the Phase 6 status below; hosted workflow behavior remains unverified.
 
 ### Phase 6 — Trusted reporting workflow
 
@@ -70,15 +70,17 @@ Located at `E:\prguard-demo`, outside the PRGuard engine project:
 - `.github/workflows/scan.yml`: writes metadata using environment variables and a quoted Python heredoc.
 - `tests/test_phase6.py`, `docs/security-model.md`: report/security tests and trust-boundary guidance.
 
-**Status:** sixteen Phase 4–6 tests passed; Ruff and mypy passed. The workflow has not yet been run on GitHub. Real `workflow_run` permissions, artifact transfer, fork behavior and API publishing remain unverified until hosted in a repository.
+**Local baseline (verified 2026-12-06, Python 3.13):** `py -3.13 -m pytest -q tests` — 16 passed; `ruff check src tests` — all checks passed; `mypy src\prguard` — no issues found in 10 source files. Phase 5 diff and policy behavior was also manually exercised successfully by the project owner. These results validate local code only. The workflows have not been validated on GitHub; real `workflow_run` permissions, artifact transfer, fork behavior, and API publishing remain unverified.
 
-## Current limitations (not yet implemented)
+## Current limitations and unverified work
 
-- Phase 5 diff and policy functions currently run as library code; they are not yet connected to the scan workflow or report output.
-- No fuzzer orchestration, time limits, crash replay against base, or scanner plugin framework.
-- No trusted `workflow_run` report workflow, artifact hardening, comment rendering, PR status/check, or AI.
-- No composite `action.yml`, reusable workflows, package metadata/CLI, self-scan CI, full golden/end-to-end/security suite, README/docs set, or release.
-- No demo PRs, screenshots/GIF, Marketplace listing, or published repository.
+- The scan workflow currently runs Semgrep only. Fuzzer orchestration, time limits, crash replay against base, and a scanner plugin framework are not implemented.
+- The diff and policy libraries are used by the local workflow-report CLI, but the complete scan-to-report path has not been exercised on GitHub.
+- The report workflow, artifact validation, comment publishing, commit status, and fork-PR behavior are implemented in workflow/code files but remain unverified in a hosted repository.
+- Optional AI runtime is not implemented; policy parsing supports AI configuration only.
+- No composite `action.yml`, reusable workflow interface, installable package metadata, or project self-CI workflow is present in the repository inventory.
+- End-to-end, hosted security, golden-file, and consumer-repository validation remain outstanding. Marketplace publication and release have not occurred.
+- The intentionally vulnerable demo is documented as a separate local project; its current files and execution status should be checked there.
 
 ## How to inspect a phase's files
 
@@ -164,4 +166,4 @@ Expected current results: `6 passed`, `All checks passed!`, and `Success: no iss
 
 ## Current phase sequence
 
-Phase 5 is next: fingerprint diff engine and YAML policy with expiry validation. Work should continue phase by phase, with a review/approval checkpoint after each phase.
+Phases 0–6 have implementation files in this repository, with local checks documented above. Phase 7 should focus on fuzzing integration. Before or alongside that feature work, validate the existing scan-to-report workflow on GitHub—including a fork PR and failure cases—and resolve documentation inconsistencies. Continue phase by phase with a review checkpoint after each phase.
